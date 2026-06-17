@@ -1,0 +1,39 @@
+{
+  "manifest_version": 3,
+  "name": "Capsule — Claude Conversation Memory",
+  "version": "4.0.0",
+  "description": "The local memory layer for Claude. Capture, beautifully render, search, analyze, import, and restore your conversations — token-aware, 100% on-device, zero dependencies.",
+  "permissions": ["storage", "tabs", "activeTab", "scripting", "downloads"],
+  "host_permissions": ["https://claude.ai/*"],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://claude.ai/*"],
+      "js": ["utils/storage.js", "utils/markdown.js", "utils/capsule.js", "content.js"],
+      "css": ["content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "options_page": "dashboard/dashboard.html",
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "web_accessible_resources": [
+    {
+      "resources": ["icons/*"],
+      "matches": ["https://claude.ai/*"]
+    }
+  ]
+}

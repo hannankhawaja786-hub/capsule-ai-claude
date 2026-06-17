@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Capsule Library</title>
+  <link rel="stylesheet" href="dashboard.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">💊</span>
+      <div>
+        <div class="title">Capsule Library</div>
+        <div class="subtitle">Your Claude conversations — captured, searchable, portable</div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </header>
+
+  <div class="toolbar">
+    <div class="search-wrap">
+      <span class="search-icon">🔍</span>
+      <input id="search" type="text" placeholder="Search across every saved conversation…  ( / to focus )" autocomplete="off" />
+      <button class="clear-search" id="clear-search" title="Clear">×</button>
+    </div>
+    <div class="restore-opts">
+      <label>Restore mode
+        <select id="restore-mode" title="How much context to load when restoring">
+          <option value="full">Full transcript</option>
+          <option value="recent">Recent only</option>
+          <option value="compact">Compact (digest older)</option>
+        </select>
+      </label>
+      <label>Budget
+        <input id="budget" type="number" min="0" step="1000" placeholder="tokens" title="Optional token budget — trims to fit" />
+      </label>
+      <button class="btn import-btn" id="btn-import" title="Import a .capsule.json file">⬇ Import</button>
+      <input id="import-input" type="file" accept=".json,application/json" multiple hidden />
+    </div>
+  </div>
+
+  <main class="layout">
+    <section class="list-pane">
+      <div id="list" class="list"></div>
+      <div id="empty" class="empty hidden">
+        <div class="empty-icon">📭</div>
+        <div>No capsules yet. Open Claude, chat, and hit 💊 to save your first one.</div>
+      </div>
+    </section>
+
+    <section class="preview-pane">
+      <div id="preview-empty" class="preview-empty">
+        <div class="preview-icon">💊</div>
+        <div>Select a capsule to preview the conversation.</div>
+      </div>
+      <article id="preview" class="preview hidden"></article>
+    </section>
+  </main>
+
+  <div id="drop-overlay" class="drop-overlay hidden">
+    <div class="drop-card">
+      <div class="drop-icon">⬇</div>
+      <div class="drop-title">Drop .capsule.json to import</div>
+      <div class="drop-sub">Add capsules from another machine or a teammate</div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script src="../utils/markdown.js"></script>
+  <script src="../utils/capsule.js"></script>
+  <script src="dashboard.js"></script>
+</body>
+</html>

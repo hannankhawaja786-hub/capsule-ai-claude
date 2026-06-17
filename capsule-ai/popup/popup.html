@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CapsuleAI</title>
+  <link rel="stylesheet" href="popup.css" />
+</head>
+<body>
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <span class="logo">💊</span>
+      <div>
+        <div class="app-name">Capsule</div>
+        <div class="app-sub">Claude Conversation Memory</div>
+      </div>
+    </div>
+    <div class="status-dot" id="status-dot" title="Capturing"></div>
+  </div>
+
+  <!-- LIVE SESSION CARD -->
+  <div class="card" id="live-card">
+    <div class="card-label">LIVE SESSION</div>
+    <div class="live-stats">
+      <div class="stat">
+        <div class="stat-value" id="msg-count">0</div>
+        <div class="stat-label">Messages</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div class="stat">
+        <div class="stat-value" id="limit-status">✅</div>
+        <div class="stat-label">Status</div>
+      </div>
+    </div>
+    <div class="limit-warning hidden" id="limit-warning">
+      ⚠️ Limit detected — Save capsule now!
+    </div>
+  </div>
+
+  <!-- SCAN BUTTON -->
+  <button class="btn btn-scan" id="btn-scan">
+    <span class="btn-icon">🔍</span>
+    Scan Page for Messages
+  </button>
+
+  <!-- PRIMARY ACTION -->
+  <button class="btn btn-primary" id="btn-save">
+    <span class="btn-icon">💾</span>
+    Save Capsule & Download
+  </button>
+
+  <!-- LIBRARY -->
+  <button class="btn btn-library" id="btn-library">
+    <span class="btn-icon">📚</span>
+    Open Library — search all capsules
+  </button>
+
+  <!-- SAVED CAPSULES -->
+  <div class="section-label">SAVED CAPSULES</div>
+  <div id="capsules-list" class="capsules-list">
+    <div class="empty-state" id="empty-state">
+      <div class="empty-icon">📭</div>
+      <div class="empty-text">No capsules saved yet</div>
+    </div>
+  </div>
+
+  <!-- FOOTER ACTIONS -->
+  <div class="footer-actions">
+    <button class="btn btn-ghost btn-sm" id="btn-clear">🗑️ Clear All</button>
+    <button class="btn btn-ghost btn-sm" id="btn-help">❓ How to use</button>
+  </div>
+
+  <!-- HELP PANEL -->
+  <div class="help-panel hidden" id="help-panel">
+    <div class="help-title">How to use Capsule</div>
+    <div class="help-step">
+      <span class="step-num">1</span>
+      <span>Chat on Claude normally. Capsule tracks the conversation in the background.</span>
+    </div>
+    <div class="help-step">
+      <span class="step-num">2</span>
+      <span>Click <strong>💾 Save Capsule</strong> (or the 💊 button on the page). It scrolls the whole thread, captures every message, and downloads a file.</span>
+    </div>
+    <div class="help-step">
+      <span class="step-num">3</span>
+      <span>Use <strong>📄 .md</strong> on any saved capsule to export a clean Markdown copy for your notes or docs.</span>
+    </div>
+    <div class="help-step">
+      <span class="step-num">4</span>
+      <span>To restore context later, drag a <code>.capsule.json</code> file onto a Claude tab (or click <strong>🚀</strong>). The transcript loads into the chat box.</span>
+    </div>
+    <div class="help-step">
+      <span class="step-num">5</span>
+      <span>Review it and press <strong>Enter</strong> to send — Capsule never sends for you.</span>
+    </div>
+    <button class="btn btn-ghost btn-sm" onclick="document.getElementById('help-panel').classList.add('hidden')">Close</button>
+  </div>
+
+  <script src="../utils/markdown.js"></script>
+  <script src="../utils/capsule.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
